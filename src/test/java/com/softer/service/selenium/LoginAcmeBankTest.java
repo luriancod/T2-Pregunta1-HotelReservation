@@ -1,6 +1,6 @@
 
 package com.softer.service.selenium;
-
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
@@ -59,6 +59,12 @@ public class LoginAcmeBankTest {
 
         assertEquals("Todos los campos son obligatorios", mensaje);
         Thread.sleep(3000);
+    }
+    @AfterEach
+    void cerrarNavegador() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 
 }
