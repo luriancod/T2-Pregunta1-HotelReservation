@@ -51,5 +51,14 @@ public class LoginAcmeBankTest {
         assertEquals("Credenciales inválidas", mensaje);
         Thread.sleep(3000);
     }
+    @Test
+    void verificarCamposVacios() throws InterruptedException {
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+
+        assertEquals("Todos los campos son obligatorios", mensaje);
+        Thread.sleep(3000);
+    }
 
 }
