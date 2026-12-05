@@ -40,4 +40,16 @@ public class LoginAcmeBankTest {
 
         assertEquals("Bienvenido, admin", mensaje);
     }
+    @Test
+    void verificarCredencialesInvalidas() throws InterruptedException {
+        driver.findElement(By.id("username")).sendKeys("usuario123");
+        driver.findElement(By.id("password")).sendKeys("clave123");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+
+        assertEquals("Credenciales inválidas", mensaje);
+        Thread.sleep(3000);
+    }
+
 }
